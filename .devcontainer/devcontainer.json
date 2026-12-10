@@ -4,7 +4,7 @@
   "features": {
     "ghcr.io/devcontainers/features/sshd:1": {}
   },
-  "postCreateCommand": "npm install && npm install -g opencode-ai",
+  "postCreateCommand": "npm install && npm install -g opencode-ai@1.19.6 && opencode models --refresh",
   "waitFor": "postCreateCommand",
   "forwardPorts": [8787],
   "portsAttributes": {
