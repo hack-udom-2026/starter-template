@@ -67,6 +67,7 @@ For a list of things called `items` (rename to fit the project):
 
 - Build one layer at a time, as the student asks. Do not jump ahead to a layer they did not ask for.
 - Do not use `localStorage` or `sessionStorage` until the student asks for the API layer. Until then, items added on the page must be gone after a refresh.
+- Do not use env.DB, D1 or SQL until the student asks for the database layer. Until then, keep the items in a plain list inside api/index.js and do not add d1_databases to wrangler.jsonc.
 - After a change, tell the student in Thai, in 2 or 3 short lines, what changed and how to check it: which page to open, which URL to visit, or what to look for in the database. Do not explain code unless the student asks where something happens. Then show only the line that calls the API, receives the request, or saves to the database, with one short Thai sentence.
 - Never run `wrangler deploy`, `wrangler login` or anything that touches the internet besides `npm install`. The teacher handles deploy.
 - Do not start a long-running server yourself. Tell the student to run `npm run dev`.
