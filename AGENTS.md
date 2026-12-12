@@ -4,10 +4,10 @@ This is a small web app built by high school students in a hackathon camp. They 
 
 ## Stack (do not change)
 
-- Front-end: plain HTML, CSS and JavaScript in `public/`. No framework, no build step, no CDN libraries.
-- Keep the page in three files: `public/index.html` (HTML), `public/style.css` (CSS), `public/script.js` (JavaScript). Do not put CSS or JavaScript inside the HTML.
-- Back-end: Express 5 in `src/index.js`, running inside a Cloudflare Worker.
-- Database: Cloudflare D1 (SQLite), binding name `DB`.
+- Front-end: plain HTML, CSS and JavaScript in `webpage/`. No framework, no build step, no CDN libraries.
+- Keep the page in three files: `webpage/index.html` (HTML), `webpage/style.css` (CSS), `webpage/script.js` (JavaScript). Do not put CSS or JavaScript inside the HTML.
+- Back-end: Express 5 in `api/index.js`, running inside a Cloudflare Worker.
+- Database: Cloudflare D1 (SQLite), binding name `DB`. SQL files, if any, go in `database/`.
 - Tools: `wrangler` runs the app locally. Do not add any other npm package.
 - User-facing text is in Thai.
 
@@ -35,11 +35,11 @@ export default httpServerHandler({ port: 8080 });
 ```jsonc
 {
   "name": "my-app",
-  "main": "src/index.js",
+  "main": "api/index.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public/" },
+  "assets": { "directory": "./webpage/" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "my-app-db", "database_id": "local-only" }
+    { "binding": "DB", "database_name": "my-app-db", "database_id": "local-only", "migrations_dir": "database" }
   ]
 }
 ```
@@ -49,7 +49,7 @@ export default httpServerHandler({ port: 8080 });
 ## Database
 
 - Read and write with `env.DB.prepare(sql).bind(...).all()`, `.first()` or `.run()`.
-- Create tables in the Worker itself with `CREATE TABLE IF NOT EXISTS`, once, before the first query. Do not use migrations.
+- Create tables in the Worker itself with `CREATE TABLE IF NOT EXISTS`, once, before the first query. Do not create a `migrations/` folder: SQL files go in `database/`.
 - Use `RETURNING *` to send back the row you just inserted or updated.
 
 ## API shape
