@@ -39,7 +39,7 @@ export default httpServerHandler({ port: 8080 });
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./webpage/" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "my-app-db", "database_id": "local-only", "migrations_dir": "database" }
+    { "binding": "DB" }
   ]
 }
 ```
@@ -49,6 +49,7 @@ export default httpServerHandler({ port: 8080 });
 ## Database
 
 - Read and write with `env.DB.prepare(sql).bind(...).all()`, `.first()` or `.run()`.
+- Never add `database_id` or `database_name` to `wrangler.jsonc`. `wrangler dev` makes the local database, and the teacher's deploy makes the online one.
 - Create tables in the Worker itself with `CREATE TABLE IF NOT EXISTS`, once, before the first query. Do not create a `migrations/` folder: SQL files go in `database/`.
 - Use `RETURNING *` to send back the row you just inserted or updated.
 
