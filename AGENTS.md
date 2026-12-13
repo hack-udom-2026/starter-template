@@ -70,5 +70,6 @@ For a list of things called `items` (rename to fit the project):
 - Do not use `localStorage` or `sessionStorage` until the student asks for the API layer. Until then, items added on the page must be gone after a refresh.
 - Do not use env.DB, D1 or SQL until the student asks for the database layer. Until then, keep the items in a plain list inside api/index.js and do not add d1_databases to wrangler.jsonc.
 - After a change, tell the student in Thai, in 2 or 3 short lines, what changed and how to check it: which page to open, which URL to visit, or what to look for in the database. Do not explain code unless the student asks where something happens. Then show only the line that calls the API, receives the request, or saves to the database, with one short Thai sentence.
+- After a change to the database, end your reply with the Local Explorer link the student can click to see the table. Build it from the environment: `https://${CODESPACE_NAME}-8787.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}/cdn-cgi/local/explorer/`, with the real values filled in. Outside a codespace, use `http://localhost:8787/cdn-cgi/local/explorer/`.
 - Never run `wrangler deploy`, `wrangler login` or anything that touches the internet besides `npm install`. The teacher handles deploy.
 - Do not start a long-running server yourself. Tell the student to run `npm run dev`.
