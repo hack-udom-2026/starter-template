@@ -51,6 +51,7 @@ export default httpServerHandler({ port: 8080 });
 - Read and write with `env.DB.prepare(sql).bind(...).all()`, `.first()` or `.run()`.
 - Never add `database_id` or `database_name` to `wrangler.jsonc`. `wrangler dev` makes the local database, and the teacher's deploy makes the online one.
 - Create tables in the Worker itself with `CREATE TABLE IF NOT EXISTS`, once, before the first query. Do not create a `migrations/` folder: SQL files go in `database/`.
+- When the API starts using D1, it must run `CREATE TABLE IF NOT EXISTS` itself before the first query, even if `database/*.sql` already creates the table. Deploy does not run SQL files, so the online database has no table unless the Worker creates it.
 - Use `RETURNING *` to send back the row you just inserted or updated.
 
 ## API shape
